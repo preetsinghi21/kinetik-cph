@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "KinetikCP Scanner & GitHub Auto-Push",
+  "version": "1.0.0",
+  "description": "Scan Codeforces, CSES, AtCoder, LeetCode, CodeChef, and local HTML problems into VS Code and auto-push submissions to GitHub.",
+  "permissions": ["activeTab", "tabs", "storage", "alarms"],
+  "host_permissions": [
+    "http://localhost:3001/*",
+    "http://127.0.0.1:3001/*",
+    "http://127.0.0.1:27122/*",
+    "file://*/*",
+    "https://codeforces.com/*",
+    "https://cses.fi/*",
+    "https://atcoder.jp/*",
+    "https://leetcode.com/*",
+    "https://www.codechef.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "file://*/*",
+        "https://codeforces.com/*",
+        "https://cses.fi/*",
+        "https://atcoder.jp/*",
+        "https://leetcode.com/*",
+        "https://www.codechef.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "KinetikCP Scanner"
+  }
+}

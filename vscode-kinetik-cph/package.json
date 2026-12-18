@@ -1,0 +1,101 @@
+{
+  "name": "kinetik-cph",
+  "displayName": "Kinetik CPH — Test & Auto-Push to GitHub",
+  "description": "Receive scanned problems from Chrome, run sample/custom tests in VS Code, submit, and auto-push systematically to GitHub.",
+  "version": "1.0.0",
+  "publisher": "kinetikcp",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onStartupFinished",
+    "onView:kinetikCph.judgeView",
+    "onLanguage:cpp",
+    "onLanguage:python"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "kinetik-cph-container",
+          "title": "Kinetik CPH",
+          "icon": "icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "kinetik-cph-container": [
+        {
+          "type": "webview",
+          "id": "kinetikCph.judgeView",
+          "name": "Problem Judge & GitHub Push"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "kinetikCph.runTests",
+        "title": "Kinetik CPH: Run All Tests"
+      },
+      {
+        "command": "kinetikCph.runInteractive",
+        "title": "Kinetik CPH: Run Interactive in Terminal"
+      },
+      {
+        "command": "kinetikCph.submitAndPush",
+        "title": "Kinetik CPH: Submit Solution"
+      },
+      {
+        "command": "kinetikCph.pushGithub",
+        "title": "Kinetik CPH: Push Solution to GitHub"
+      },
+      {
+        "command": "kinetikCph.pullLatest",
+        "title": "Kinetik CPH: Pull Latest Scanned Problem"
+      }
+    ],
+    "configuration": {
+      "title": "Kinetik CPH",
+      "properties": {
+        "kinetikCph.solutionsDir": {
+          "type": "string",
+          "default": "",
+          "description": "Folder where scanned problem files are saved. Leave blank to use <workspace>/solutions or ~/KinetikCP-Solutions."
+        },
+        "kinetikCph.defaultLanguage": {
+          "type": "string",
+          "enum": ["cpp", "py", "js"],
+          "default": "cpp",
+          "description": "Default solution language for newly scanned problems."
+        },
+        "kinetikCph.authorName": {
+          "type": "string",
+          "default": "",
+          "description": "Author name written into generated solution file headers (blank = git user.name or system user)."
+        },
+        "kinetikCph.githubRepo": {
+          "type": "string",
+          "default": "",
+          "description": "Target GitHub repository in owner/repo format (e.g. username/competitive-programming) for standalone GitHub push."
+        },
+        "kinetikCph.githubBranch": {
+          "type": "string",
+          "default": "main",
+          "description": "Target GitHub branch for pushes."
+        },
+        "kinetikCph.githubToken": {
+          "type": "string",
+          "default": "",
+          "description": "GitHub Personal Access Token (repo scope). Leave blank to automatically use GitHub CLI (gh auth token)."
+        },
+        "kinetikCph.companionUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:3001",
+          "description": "Optional KinetikCP companion backend URL. Extension works standalone on port 27122 if unreachable."
+        }
+      }
+    }
+  }
+}

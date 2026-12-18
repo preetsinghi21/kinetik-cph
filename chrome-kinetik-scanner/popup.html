@@ -1,0 +1,85 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      body {
+        width: 310px;
+        margin: 0;
+        padding: 14px;
+        background: #18181b;
+        color: #f4f4f5;
+        font-family: system-ui, -apple-system, sans-serif;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 700;
+        font-size: 13px;
+        margin-bottom: 10px;
+      }
+      .logo {
+        width: 22px;
+        height: 22px;
+        border-radius: 5px;
+        background: #2563eb;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 12px;
+      }
+      .card {
+        background: #27272a;
+        border: 1px solid #3f3f46;
+        border-radius: 8px;
+        padding: 10px;
+        margin-bottom: 10px;
+        font-size: 12px;
+      }
+      .muted {
+        color: #a1a1aa;
+        font-size: 11px;
+        line-height: 1.4;
+      }
+      button {
+        width: 100%;
+        padding: 9px 12px;
+        border-radius: 6px;
+        border: none;
+        background: #2563eb;
+        color: #fff;
+        font-weight: 600;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #1d4ed8;
+      }
+      .status {
+        font-size: 11px;
+        margin-top: 8px;
+        color: #4ade80;
+        word-break: break-word;
+      }
+      .err {
+        color: #f87171;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="brand">
+      <div class="logo">K</div>
+      <span>KinetikCP Scanner</span>
+    </div>
+    <div class="card">
+      <div id="title" style="font-weight: 600; margin-bottom: 3px;">Detecting problem...</div>
+      <div class="muted" id="meta">Open Codeforces, CSES, AtCoder, LeetCode, CodeChef, or a saved HTML file.</div>
+    </div>
+    <button id="scanBtn">Scan Problem &rarr; Open in VS Code</button>
+    <div class="status" id="status"></div>
+    <script src="popup.js"></script>
+  </body>
+</html>
